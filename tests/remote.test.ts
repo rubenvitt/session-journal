@@ -104,6 +104,16 @@ test('remote: 400 wird nicht wiederholt, Grund im Ergebnis', async ($, on) => {
   expect(JSON.stringify(out)).toContain('Titel fehlt')
 })
 
+test('cockpit: SESSION_JOURNAL_COCKPIT=true reicht ohne CLAUDE_CODE_REMOTE', async ($, on) => {
+  const clock = mock.clock(on, { now: START })
+  mock.env(on, { HOME: '/home/user', SESSION_JOURNAL_COCKPIT: 'true', SESSION_JOURNAL_TOKEN: 'vct_test' })
+  const world = engine(on, [{ status: 201, text: JSON.stringify({ written: true, path: 'p.md' }) }])
+  const out = await run($, clock)
+  expect(world.requests.length).toBe(1)
+  expect(world.files.size).toBe(0)
+  expect(JSON.stringify(out)).toContain('p.md')
+})
+
 test('lokal: unverändert in die Datei', async ($, on) => {
   const clock = mock.clock(on, { now: START })
   mock.env(on, { HOME: '/home/user' })

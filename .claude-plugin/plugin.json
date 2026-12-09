@@ -18,7 +18,7 @@
     "cockpit_url": {
       "type": "string",
       "title": "Vault-Cockpit-URL",
-      "description": "Nur in Cloud-Sessions (CLAUDE_CODE_REMOTE=true): Einträge gehen per POST <url>/journal ans Cockpit; Token aus SESSION_JOURNAL_TOKEN.",
+      "description": "Nur im Cockpit-Modus (SESSION_JOURNAL_COCKPIT=true oder Cloud-Session mit CLAUDE_CODE_REMOTE=true): Einträge gehen per POST <url>/journal ans Cockpit; Token aus SESSION_JOURNAL_TOKEN.",
       "default": "https://vault.rubeen.dev"
     }
   }

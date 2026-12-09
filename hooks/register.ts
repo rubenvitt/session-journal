@@ -206,6 +206,14 @@ async function postEntry(
   return { ok: false, reason: last }
 }
 
+// Cockpit mode: explicit SESSION_JOURNAL_COCKPIT=true (e.g. sessions of the
+// user `agent` on r-server), or a Claude Code web session (CLAUDE_CODE_REMOTE).
+async function useCockpit($: EngineInterface): Promise<boolean> {
+  return (
+    (await $.env.get('SESSION_JOURNAL_COCKPIT')) === 'true' || (await $.env.get('CLAUDE_CODE_REMOTE')) === 'true'
+  )
+}
+
 async function journal($: EngineInterface, kind: Kind, config: Config): Promise<Outcome> {
   if (isBusy) return { written: false, reason: 'läuft schon' }
   isBusy = true
@@ -226,7 +234,7 @@ async function journal($: EngineInterface, kind: Kind, config: Config): Promise<
 
     const end = await $.clock.now()
     let file: string
-    if ((await $.env.get('CLAUDE_CODE_REMOTE')) === 'true') {
+    if (await useCockpit($)) {
       const sent = await postEntry($, config, entry, from, end, sessionId, kind)
       if (!sent.ok) return { written: false, reason: sent.reason }
       file = sent.duplicate ? `${sent.path} (schon vorhanden)` : sent.path

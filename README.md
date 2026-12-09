@@ -29,7 +29,7 @@ Setzen über `/config` oder `pluginConfigs` in den User-Settings.
 
 ## Cloud-Sessions (Claude Code im Web)
 
-Ist `CLAUDE_CODE_REMOTE=true`, schreibt der Mod nicht in `journal_dir` (der Container ist danach weg), sondern schickt den Eintrag per `POST <cockpit_url>/journal` ans Vault Cockpit. Das hängt ihn an dieselbe Tagesdatei `_System/journal/<sphäre>/<tag>.md` an, mit `· code-web` am Ende der Projektzeile. Einen Fehlschlag versucht er einmal erneut; doppelte Einträge verwirft das Cockpit.
+Ist `SESSION_JOURNAL_COCKPIT=true` (eigene Einstellung für eigene Server, z. B. die Sessions des Nutzers `agent` auf r-server) oder `CLAUDE_CODE_REMOTE=true` gesetzt, schreibt der Mod nicht in `journal_dir` (der Container ist danach weg), sondern schickt den Eintrag per `POST <cockpit_url>/journal` ans Vault Cockpit. Das hängt ihn an dieselbe Tagesdatei `_System/journal/<sphäre>/<tag>.md` an, mit `· code-web` am Ende der Projektzeile. Einen Fehlschlag versucht er einmal erneut; doppelte Einträge verwirft das Cockpit.
 
 Einrichtung der Cloud-Umgebung:
 
